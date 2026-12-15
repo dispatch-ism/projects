@@ -1,8 +1,6 @@
 ---
 icon: lucide/rocket
 ---
-[Projects](IMF/)
-
 # Get started
 
 For full documentation visit [zensical.org](https://zensical.org/docs/).
