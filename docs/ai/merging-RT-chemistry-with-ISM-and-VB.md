@@ -7,6 +7,39 @@ compact his branch before it is considered for merging. This hand-off
 records the December 15, 2026 source audit and the proposed integration
 sequence.
 
+## Continuation on December 16, 2026
+
+Begin with Lake's RT/chem work while Popovas prepares his compacted
+branch. Use the pushed DISPATCH2 `26-12-15-dev-candidate` at
+`ab7c2de1b` for the registry-based continuation. Its comparison base
+is the unchanged `26-12-05-dev-candidate` at `c6a338268`.
+The [index-slot registry hand-off](index-slot-registry.md) gives the
+two commits, agreed registry design, pilot validation, and the first
+RT/chem task for the discussion with William.
+
+The review compared `26067f318` with `c6a338268`. The 718-entry diff
+was reduced to 110 primary entries using the two RT/chem builds, Python
+utilities, experiment files, and data tables. Of 90 source entries,
+54 use the dev-candidate version until proven infeasible, and 34 use
+the RT/chem tip until proven infeasible. Two older framework sources
+sit outside those groups. The audit listed 22 additional shared build
+inputs. Use dev's shared Makefiles and bring over the RT/chem package
+Makefiles when probing the combined build. Keep adaptations in the
+RT/chem code wherever its callers can use dev's existing APIs.
+
+Both standalone RT/chem quick builds passed at `26067f318`. A
+`Stromgren_diffuse` build using the exact dev framework and RT/chem
+sources first produced 75 diagnostics in the chemistry sink and owned
+CT-face modules. Further compile-only passes exposed conflicts in the
+chemistry and IR indices, radiation scratch fields and attempt
+ownership, MHD source retries, sink and snapshot interfaces, and
+restart. After bypassing code in 11 RT/chem sources, the scratch
+probe reached all 154 source files and linked. That executable had
+behavior disabled for diagnosis. The local artifacts are under
+`/data/tmp/dispatch-rt-source-audit.P8DCXH` and
+`/data/tmp/dispatch-stromgren-dev-compile.GDli46`. The tracked branch
+contains the dev registry pilot. The RT/chem bypasses live in scratch.
+
 ## Audited branch tips
 
 | Branch | Audited tip |
@@ -27,13 +60,13 @@ conflicted in every pair: `interp_mod.f90`, `snapshots_mod.f90`,
 `solver_mod.f90`, `refine_mod.f90`, and `task_mod.f90`. Some shared
 files merged automatically and still need review, including the Lake
 changes to shutdown and standard ISM accretion. The trials used temporary
-Git objects. No builds or simulations were run. The dev checkout had a
+Git objects. The source audit preceded the build probes above. The dev checkout had a
 separate uncommitted radius-mask change to the standard ISM accretion
 sums. Account for it independently if it is still present.
 
 ## Popovas's compaction
 
-Use the [compaction contract](compaction_contract.md). Compare the
+Use the DISPATCH2 [compaction contract][compaction]. Compare the
 compacted endpoint directly with the agreed source tip and record
 intentional differences. Preserve behavior and order the commits by
 dependency. The published history already contains changes that cancel
@@ -89,8 +122,11 @@ thread filename buffers and has its own turbulent momentum accumulator.
 
 ## Proposed integration sequence
 
-1. Recheck the refs after Popovas supplies the compacted branch. Review
-   generic fixes on dev by topic.
+1. Start the registry-based RT/chem port with William on the dev
+   continuation. Use the no-particle and rich ISM regressions in the
+   registry hand-off when changing the shared layout. Review generic
+   fixes by topic. Recheck Popovas's refs after he supplies the
+   compacted branch.
 2. Agree on the shared AMR, neighbor, task-time, MPI, and output
    behavior with both authors. Preserve dev's receive-stream ownership,
    ordered neighbor publication, and buffered output contracts when
@@ -98,9 +134,9 @@ thread filename buffers and has its own turbulent momentum accumulator.
    assistance, and shutdown drain. Compare the time slices and
    ownership of authoritative magnetic faces across Lake's upper-face
    CT, dev's `ce38583a5` active restriction, and Popovas's EMF registers.
-   See the [invariant procedures](invariant_procedures.md),
-   [task MPI ownership contract](task_mpi_ownership_contract.md), and
-   [derefinement handoff](divb_derefinement_handoff.md).
+   See the [invariant procedures][invariants],
+   [task MPI ownership contract][ownership], and
+   [derefinement handoff][derefinement].
 3. Bring in the two RT developments in buildable steps. Establish a
    baseline for each before comparing the integrated behavior. Exercise
    ordinary ISM, Volleyball diffuse RT, and RT chemistry. Check fresh
@@ -117,8 +153,13 @@ The proposed invite-only ChatGPT Project is **Merging RT and
 RT-chemistry with ISM and VB**, for Aake Nordlund, Andrius Popovas, and
 William Lake. Use it for the audit, decisions, and validation evidence.
 Each collaborator can use Codex in their own DISPATCH2 checkout, with
-Bitbucket for branches and code review. Project creation and invitations are pending. Use the ChatGPT web sidebar
-to create it and the project's Share dialog to invite members.
+Bitbucket for branches and code review. Use the registry hand-off
+for the continuation with William. The Projects repository holds the
+handoff text that can be added to the shared project.
 See the [ChatGPT Projects guide][projects].
 
 [projects]: https://help.openai.com/en/articles/10169521-projects-in-chatgpt
+[compaction]: https://bitbucket.org/aanordlund/dispatch2/src/c6a338268/docs/ai/compaction_contract.md
+[invariants]: https://bitbucket.org/aanordlund/dispatch2/src/c6a338268/docs/ai/invariant_procedures.md
+[ownership]: https://bitbucket.org/aanordlund/dispatch2/src/c6a338268/docs/ai/task_mpi_ownership_contract.md
+[derefinement]: https://bitbucket.org/aanordlund/dispatch2/src/c6a338268/docs/ai/divb_derefinement_handoff.md
