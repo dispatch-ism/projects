@@ -13,6 +13,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
+    outputs:
+      artifact_name: ${{ steps.artifact.outputs.name }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/configure-pages@v6
@@ -22,8 +24,12 @@ jobs:
           python-version: 3.x
       - run: pip install zensical
       - run: zensical build --clean
+      - name: Choose Pages artifact name
+        id: artifact
+        run: echo "name=github-pages-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v5
         with:
+          name: ${{ steps.artifact.outputs.name }}
           path: site
   deploy:
     needs: build
@@ -34,3 +40,5 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v5
         id: deployment
+        with:
+          artifact_name: ${{ needs.build.outputs.artifact_name }}
