@@ -17,15 +17,12 @@ The [index-slot registry hand-off](index-slot-registry.md) gives the
 two commits, agreed registry design, pilot validation, and the first
 RT/chem task for the discussion with William.
 
-The review compared `26067f318` with `c6a338268`. The 718-entry diff
-was reduced to 110 primary entries using the two RT/chem builds, Python
-utilities, experiment files, and data tables. Of 90 source entries,
-54 use the dev-candidate version until proven infeasible, and 34 use
-the RT/chem tip until proven infeasible. Two older framework sources
-sit outside those groups. The audit listed 22 additional shared build
-inputs. Use dev's shared Makefiles and bring over the RT/chem package
-Makefiles when probing the combined build. Keep adaptations in the
-RT/chem code wherever its callers can use dev's existing APIs.
+The review compared `26067f318` with `c6a338268`. The file inventory
+records all 718 endpoint entries, including the 54 dev-side and 34
+RT-side compiled sources, the included `cooling_rates.f90` source,
+supporting inputs, and 584 exclusions. Keep adaptations in the RT/chem
+code wherever its callers can use dev's existing APIs.
+[Merge file inventory](rt-chem-merge-file-inventory.md)
 
 Both standalone RT/chem quick builds passed at `26067f318`. A
 `Stromgren_diffuse` build using the exact dev framework and RT/chem
