@@ -37,6 +37,13 @@ behavior disabled for diagnosis. The local artifacts are under
 `/data/tmp/dispatch-stromgren-dev-compile.GDli46`. The tracked branch
 contains the dev registry pilot. The RT/chem bypasses live in scratch.
 
+## Compile checkpoint after Aake’s compatibility edits
+
+The [integration hand-off for William](rt-chem-integration-handoff.md)
+records the local working tree, attributes the edits, and lists the
+remaining review and validation work. Stromgren now uses the same
+early `data_io%check_created(iout+1)` call as ISM during restart.
+
 ## Audited branch tips
 
 | Branch | Audited tip |
